@@ -1,0 +1,5 @@
+*.log
+*.dump
+*.img
+*.tar.gz
+*.tar.bz2
