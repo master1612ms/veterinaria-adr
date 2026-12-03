@@ -22,7 +22,7 @@ procesos_sistema() {
 menu_procesos() {
   while true; do
     clear
-    echo "${AZUL}=== PROCESOS ===${NC}"
+    echo "${AZUL}    PROCESOS    ${NC}"
     echo "A) Por usuario activo"
     echo "B) Del sistema"
     echo "0) Volver"

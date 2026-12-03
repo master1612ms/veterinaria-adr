@@ -1,4 +1,4 @@
-# ===== MODULO: RESPALDOS =====
+#     MODULO: RESPALDOS 
 pedir_rutas() {
   read -p "Carpeta a respaldar (ej. /srv/veterinaria/expedientes): " origen
   [ -d "$origen" ] || { err "La carpeta no existe"; return 1; }
@@ -81,7 +81,7 @@ restaurar_dump() {
 menu_respaldos() {
   while true; do
     clear
-    echo "${AZUL}=== RESPALDO DE LA INFORMACIÓN ===${NC}"
+    echo "${AZUL} RESPALDO DE LA INFORMACIÓN ${NC}"
     echo "1) Tar - gzip"
     echo "2) Tar - bzip2"
     echo "3) rsync"
@@ -95,6 +95,57 @@ menu_respaldos() {
       3) resp_rsync; pausa ;;
       4) resp_dump; pausa ;;
       5) restaurar_dump; pausa ;;
+      0) return ;;
+      *) err "Opción inválida"; sleep 1 ;;
+    esac
+  done
+}
+montar_usb() {
+  echo "Unidades visibles ahora en /mnt:"; ls /mnt
+  read -p "Letra de la USB en Windows (ej. E): " l
+  l=$(echo "$l" | tr -d ':' | tr 'a-z' 'A-Z')
+  [[ "$l" =~ ^[A-Z]$ ]] || { err "Escribe solo la letra (ej. E)"; return; }
+  local pto="/mnt/${l,,}"
+  mkdir -p "$pto"
+  if mountpoint -q "$pto"; then
+    aviso "$pto ya estaba montada"
+  elif mount -t drvfs "${l}:" "$pto"; then
+    ok "USB montada en $pto"
+  else
+    err "No se pudo montar. Revisa la letra en el Explorador de Windows"; return
+  fi
+  ls "$pto"
+  log "USB montada en $pto"
+}
+
+desmontar_usb() {
+  read -p "Letra de la USB a desmontar (ej. E): " l
+  l=$(echo "$l" | tr -d ':' | tr 'A-Z' 'a-z')
+  if umount "/mnt/$l"; then ok "USB desmontada, ya puedes sacarla"
+  else err "No se pudo desmontar (¿algo la está usando?)"; fi
+}
+
+menu_respaldos() {
+  while true; do
+    clear
+    echo "${AZUL}    RESPALDO DE LA INFORMACIÓN ${NC}"
+    echo "1) Tar - gzip"
+    echo "2) Tar - bzip2"
+    echo "3) rsync"
+    echo "4) dump (respaldo completo a USB)"
+    echo "5) restore (restaurar desde USB)"
+    echo "6) Montar USB"
+    echo "7) Desmontar USB"
+    echo "0) Volver"
+    read -p "Opción: " o
+    case $o in
+      1) resp_gzip; pausa ;;
+      2) resp_bzip2; pausa ;;
+      3) resp_rsync; pausa ;;
+      4) resp_dump; pausa ;;
+      5) restaurar_dump; pausa ;;
+      6) montar_usb; pausa ;;
+      7) desmontar_usb; pausa ;;
       0) return ;;
       *) err "Opción inválida"; sleep 1 ;;
     esac

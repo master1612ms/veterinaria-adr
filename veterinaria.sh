@@ -12,8 +12,8 @@ LOG="/var/log/veterinaria_admin.log"
 VERDE=$'\e[32m'; ROJO=$'\e[31m'; AMARILLO=$'\e[33m'; AZUL=$'\e[36m'; NC=$'\e[0m'
 
 log()    { echo "$(date '+%F %T') [${SUDO_USER:-root}] $1" >> "$LOG"; }
-ok()     { echo "${VERDE}✔ $1${NC}"; }
-err()    { echo "${ROJO}✘ $1${NC}"; }
+ok()     { echo "${VERDE}✔$1${NC}"; }
+err()    { echo "${ROJO} $1${NC}"; }
 aviso()  { echo "${AMARILLO}! $1${NC}"; }
 pausa()  { echo; read -p "Presiona Enter para continuar..." _; }
 requiere() { command -v "$1" >/dev/null 2>&1 || { err "Falta '$1'. Instala con: dnf install -y $2"; return 1; }; }
@@ -22,7 +22,8 @@ en_vivo() { trap ':' INT; "$@"; trap - INT; }
 for m in "$DIR"/modulos/*.sh; do source "$m"; done
 
 reporte_disco() {
-  echo "${AZUL}=== ESPACIO EN DISCO DE LA VETERINARIA ===${NC}"
+  echo "${AZUL}    ESPACIO EN DISCO DE LA VETERINARIA ${NC}"
+
   du -sh "$RUTA_VET"/* 2>/dev/null
   echo; df -h "$RUTA_VET"
   log "Reporte de espacio en disco"

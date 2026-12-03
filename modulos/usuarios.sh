@@ -1,7 +1,5 @@
 
 
-
-
 #    MODULO: USUARIOS Y GRUPOS
 GRUPOS_VET="|veterinarios | recepcion | estetica | admin_vet |"
 

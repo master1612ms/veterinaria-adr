@@ -66,7 +66,7 @@ menu_monitoreo() {
       a) mon_nagios; pausa ;;
       b) mon_wireshark; pausa ;;
       c) echo "1) Nmap   2) iftop"; read -p "Elige: " x
-         case $x in 1) mon_nmap ;; 2) mon_iftop ;; *) err "Opción inválida" ;; esac; pausa ;;
+         case $ in 1) mon_nmap ;; 2) mon_iftop ;; *) err "Opción inválida" ;; esac; pausa ;;
       d) mon_cacti; pausa ;;
       0) return ;;
       *) err "Opción inválida"; sleep 1 ;;
